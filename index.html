@@ -1,0 +1,148 @@
+<!-- تحديد نوع المستند كصفحة HTML5 حديثة -->
+<!doctype html>
+<!-- بداية الصفحة وتحديد اللغة الإنجليزية -->
+<html lang="en">
+  <!-- قسم الرأس: يحتوي على الإعدادات والروابط -->
+  <head>
+    <!-- دعم الترميز العالمي للحروف -->
+    <meta charset="UTF-8" />
+    <!-- جعل الصفحة متجاوبة مع شاشات الهاتف والكمبيوتر -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- عنوان الصفحة في تبويب المتصفح -->
+    <title>ELAROUI Academy - Home</title>
+    <!-- ربط ملف التنسيقات الأساسي -->
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- ربط ملف التجاوب مع الموبايل -->
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <!-- جسم الصفحة المرئي للمستخدم -->
+  <body>
+    <!-- بداية الشريط العلوي (الهيدر) -->
+    <header class="header">
+      <!-- حاوية لتوسيط عناصر الهيدر -->
+      <div class="header-container">
+        <!-- رابط الشعار الذي يعيد للرئيسية -->
+        <a href="index.html" class="logo">
+          <!-- صورة الشعار الدائرية -->
+          <img
+            src="assets/images/BGim.png"
+            alt="Elaroui Logo"
+            class="logo-img"
+          />
+          <!-- نص الشعار -->
+          <span class="logo-text"
+            >ELARO<span class="logo-highlight">UI</span></span
+          >
+        </a>
+
+        <!-- شريط التنقل -->
+        <nav class="navbar">
+          <!-- قائمة الروابط الرئيسية -->
+          <ul class="nav-links" id="navLinks">
+            <!-- رابط الرئيسية المفعل -->
+            <li><a href="index.html" class="active-link">Home</a></li>
+            <!-- رابط صفحة الدورات -->
+            <li><a href="courses.html">Courses</a></li>
+            <!-- القائمة المنسدلة للأقسام -->
+            <li class="dropdown">
+              <!-- زر فتح القائمة المنسدلة مع أيقونة السهم -->
+              <button class="dropdown-btn" id="categoriesDropdownBtn">
+                Categories
+                <i class="fas fa-chevron-down" style="font-size: 12px"></i>
+              </button>
+              <!-- روابط الأقسام الفرعية -->
+              <ul class="dropdown-menu" id="categoriesDropdownMenu">
+                <li><a href="courses.html?category=all">All Categories</a></li>
+                <li><a href="courses.html?category=web">Web Development</a></li>
+                <li>
+                  <a href="courses.html?category=design">Graphic Design</a>
+                </li>
+                <li>
+                  <a href="courses.html?category=tools">Developer Tools</a>
+                </li>
+              </ul>
+            </li>
+            <!-- رابط صفحة من نحن -->
+            <li><a href="about.html">About</a></li>
+            <!-- رابط صفحة اتصل بنا -->
+            <li><a href="contact.html">Contact</a></li>
+            <!-- زر تسجيل الدخول الخاص بشاشة الموبايل -->
+            <li class="mobile-only-download" id="mobileAuthContainer">
+              <a href="login.html" class="download-btn"
+                ><i class="fas fa-user-circle"></i> Sign In</a
+              >
+            </li>
+          </ul>
+
+          <!-- قسم السلة وأزرار الإجراءات -->
+          <div class="nav-actions">
+            <!-- صندوق السلة -->
+            <div class="cart-widget" title="Selected Courses">
+              <!-- أيقونة السلة والعداد -->
+              <div class="cart-icon-box">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+              </div>
+              <!-- السعر الإجمالي -->
+              <span class="cart-price" id="cartPrice">0 DH</span>
+            </div>
+
+            <!-- زر تسجيل الدخول للكمبيوتر -->
+            <div class="desktop-only-download" id="desktopAuthContainer">
+              <a href="login.html" class="download-btn"
+                ><i class="fas fa-user-circle"></i> Sign In</a
+              >
+            </div>
+
+            <!-- زر قائمة الموبايل -->
+            <button
+              class="mobile-menu-btn"
+              id="mobileMenuBtn"
+              aria-label="Toggle Menu"
+            >
+              <i class="fas fa-bars"></i>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- قسم الواجهة الترحيبية الرئيسية -->
+    <section class="hero-section">
+      <!-- محتوى الواجهة -->
+      <div class="hero-content">
+        <!-- العنوان الرئيسي -->
+        <h1 class="hero-title">
+          Welcome to <span class="hero-highlight">ELAROUI</span> Academy
+        </h1>
+        <!-- النص التعريفي -->
+        <p class="hero-description">
+          Discover a modern learning platform designed to help you master web
+          development and graphic design from scratch. Build real-world projects
+          step by step with practical lessons tailored for beginners and
+          aspiring creators.
+        </p>
+        <!-- زر الانتقال للدورات -->
+        <a href="courses.html" class="hero-btn">
+          Explore Courses <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- التذييل السفلي -->
+    <footer class="footer">
+      <div class="footer-container">
+        <p class="footer-text">Copyright © 2026 Elaroui Website</p>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ربط ملفات الجافاسكريبت -->
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+  </body>
+</html>

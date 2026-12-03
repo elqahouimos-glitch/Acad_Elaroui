@@ -1,0 +1,775 @@
+/* إلغاء الهوامش الافتراضية وضبط حساب الأحجام لجميع العناصر */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+/* تعريف الوزن العادي للفقرات والنصوص */
+@font-face {
+  font-family: "Cairo";
+  src: url("../assets/fonts/Cairo-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* تعريف الوزن المتوسط للروابط والأزرار */
+@font-face {
+  font-family: "Cairo";
+  src: url("../assets/fonts/Cairo-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+}
+
+/* تعريف الوزن العريض للعناوين الفرعية */
+@font-face {
+  font-family: "Cairo";
+  src: url("../assets/fonts/Cairo-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* تعريف الوزن العريض جداً للعناوين الرئيسية والأسعار */
+@font-face {
+  font-family: "Cairo";
+  src: url("../assets/fonts/Cairo-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+}
+
+/* تنسيق جسم الصفحة العام بالخط ولون الخلفية وتوزيع العناصر عمودياً */
+body {
+  font-family: "Cairo", sans-serif;
+  background-color: #f8fafc;
+  color: #1e293b;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* جعل الأزرار وحقول الإدخال ترث نفس خط الصفحة */
+button, input, textarea {
+  font-family: inherit;
+}
+
+/* تنسيق المحتوى الرئيسي للصفحات وتوسيطه بعرض أقصى 1200 بكسل */
+main {
+  flex: 1;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* تحديد عرض شريط التمرير الجانبي للمتصفح */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+/* لون خلفية مسار شريط التمرير */
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+/* تنسيق مقبض شريط التمرير وحوافه الدائرية */
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 10px;
+  border: 2px solid #f1f5f9;
+}
+
+/* تغيير لون مقبض التمرير للأزرق عند وضع الفأرة عليه */
+::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
+}
+
+/* تنسيق الشريط العلوي (الهيدر) وتثبيته في أعلى الشاشة مع تأثير ضبابي */
+.header {
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e2e8f0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 0.85rem 2rem;
+}
+
+/* حاوية داخلية لتوزيع الشعار والقوائم على أطراف الهيدر */
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* تنسيق رابط الشعار وتجميع الصورة والنص بجانب بعضهما */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+/* تحويل حروف نص الشعار لحروف كبيرة مع تباعد بينها */
+.logo span {
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+/* تنسيق صورة الشعار وجعلها دائرية مع ظل خفيف */
+.logo-img {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* تكبير طفيف لصورة الشعار عند تمرير الفأرة عليها */
+.logo:hover .logo-img {
+  transform: scale(1.06);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.35);
+}
+
+/* تلوين الجزء المميز في اسم الشعار بالبرتقالي */
+.logo-highlight {
+  color: #f59e0b;
+  font-weight: 900;
+}
+
+/* ترتيب شريط التنقل وعناصر الإجراءات أفقياً */
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* إزالة النقاط من قائمة الروابط وترتيبها بجانب بعضها */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  list-style: none;
+}
+
+/* تنسيق روابط القائمة الرئيسية */
+.nav-links a {
+  text-decoration: none;
+  color: #475569;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+}
+
+/* تمييز الرابط النشط أو الذي تقف عليه الفأرة باللون الأزرق */
+.nav-links a:hover, .nav-links a.active-link {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+/* ضبط وضعية عنصر القائمة المنسدلة كمرجع للقائمة الفرعية */
+.dropdown {
+  position: relative;
+}
+
+/* تنسيق زر فتح القائمة المنسدلة */
+.dropdown-btn {
+  background: none;
+  border: none;
+  color: #475569;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.2s ease;
+}
+
+/* تغيير لون زر القائمة المنسدلة عند تمرير الفأرة */
+.dropdown-btn:hover {
+  color: #2563eb;
+}
+
+/* تنسيق القائمة المنسدلة وإخفاؤها افتراضياً */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 160%;
+  left: 0;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  list-style: none;
+  min-width: 190px;
+  padding: 0.5rem 0;
+  z-index: 200;
+}
+
+/* إظهار القائمة المنسدلة عند إضافة كلاس show عبر جافاسكريبت */
+.dropdown-menu.show {
+  display: block;
+}
+
+/* تنسيق الروابط داخل القائمة المنسدلة */
+.dropdown-menu li a {
+  display: block;
+  padding: 0.6rem 1.1rem;
+  color: #334155;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* تغيير خلفية ولون الرابط الفرعي عند تمرير الفأرة */
+.dropdown-menu li a:hover {
+  background-color: #f1f5f9;
+  color: #2563eb;
+}
+
+/* حاوية السلة وأزرار الدخول في أقصى اليمين */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* تصميم كبسولة سلة الدورات المختارة */
+.cart-widget {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  padding: 0.4rem 0.9rem;
+  border-radius: 25px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+/* تأثير حركي خفيف للسلة عند تمرير الفأرة */
+.cart-widget:hover {
+  border-color: #2563eb;
+  transform: translateY(-1px);
+}
+
+/* حاوية أيقونة السلة لتحديد مكان عداد الدورات فوقها */
+.cart-icon-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: #2563eb;
+  font-size: 1.15rem;
+}
+
+/* الدائرة البرتقالية التي تعرض عدد الدورات في السلة */
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background-color: #f59e0b;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(245, 158, 11, 0.4);
+}
+
+/* نص السعر الإجمالي بجانب أيقونة السلة */
+.cart-price {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #0f172a;
+  padding-left: 0.4rem;
+  border-left: 1px solid #e2e8f0;
+}
+
+/* تنسيق الزر الأزرق الرئيسي (تسجيل الدخول والإرسال) */
+.download-btn {
+  background-color: #2563eb;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.55rem 1.1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* تغميق لون الزر الأزرق عند تمرير الفأرة */
+.download-btn:hover {
+  background-color: #1d4ed8;
+}
+
+/* تنسيق قسم الواجهة الترحيبية الرئيسية بصورة الخلفية */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  background-image: url("../assets/images/BGim.png");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+/* طبقة تظليل داكنة متدرجة فوق صورة الخلفية لإبراز النص الأبيض */
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(30, 58, 138, 0.75));
+  z-index: 1;
+}
+
+/* حاوية نصوص الواجهة الرئيسية فوق طبقة التظليل */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 750px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* تنسيق العنوان الترحيبي الكبير */
+.hero-title {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+/* تمييز اسم الأكاديمية باللون البرتقالي */
+.hero-highlight {
+  color: #f59e0b;
+}
+
+/* تنسيق الفقرة الوصفية أسفل العنوان الرئيسي */
+.hero-description {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: #e2e8f0;
+  max-width: 650px;
+}
+
+/* تنسيق زر استكشاف الدورات في الواجهة الرئيسية */
+.hero-btn {
+  margin-top: 0.5rem;
+  background-color: #2563eb;
+  color: #ffffff;
+  text-decoration: none;
+  border: none;
+  padding: 0.9rem 2rem;
+  border-radius: 30px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.4);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+/* رفع الزر للأعلى قليلاً عند تمرير الفأرة */
+.hero-btn:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-3px);
+}
+
+/* حاوية عامة للصفحات الداخلية (من نحن، اتصل بنا، الدخول) */
+.page-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* ترويسة الصفحات الداخلية وتوسيطها */
+.page-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+/* تنسيق العنوان الرئيسي للصفحات الداخلية */
+.page-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+/* تلوين الكلمة المميزة في عنوان الصفحة بالأزرق */
+.page-title span {
+  color: #2563eb;
+}
+
+/* تنسيق الوصف الفرعي أسفل عنوان الصفحة */
+.page-subtitle {
+  color: #64748b;
+  font-size: 1.05rem;
+  max-width: 600px;
+  margin: 0.75rem auto 0;
+}
+
+/* شبكة عرض البطاقات في صفحة من نحن */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* تصميم البطاقة الفردية في صفحة من نحن */
+.about-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+/* تنسيق الأيقونة الكبيرة داخل بطاقة من نحن */
+.about-icon {
+  font-size: 2.5rem;
+  color: #2563eb;
+  margin-bottom: 1rem;
+}
+
+/* عنوان الميزة داخل بطاقة من نحن */
+.about-card h3 {
+  font-size: 1.2rem;
+  color: #0f172a;
+  margin-bottom: 0.5rem;
+}
+
+/* نص الشرح داخل بطاقة من نحن */
+.about-card p {
+  color: #64748b;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* حاوية تقسيم صفحة اتصل بنا إلى عمودين */
+.contact-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* عنوان قسم معلومات التواصل */
+.contact-info h3 {
+  font-size: 1.4rem;
+  color: #0f172a;
+  margin-bottom: 0.5rem;
+}
+
+/* نص ترحيبي بقسم معلومات التواصل */
+.contact-info p {
+  color: #64748b;
+  margin-bottom: 1.5rem;
+}
+
+/* صف عرض البريد الإلكتروني والموقع الجغرافي */
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1rem;
+  color: #334155;
+  font-weight: 600;
+}
+
+/* تلوين أيقونات التواصل بالأزرق */
+.info-icon {
+  color: #2563eb;
+  font-size: 1.2rem;
+}
+
+/* ترتيب حقول نموذج المراسلة عمودياً */
+/* تنسيقات صفحة اتصل بنا الإضافية */
+.page-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.page-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.page-title span {
+  color: #2563eb;
+}
+
+.page-subtitle {
+  color: #64748b;
+  font-size: 1.05rem;
+  max-width: 600px;
+  margin: 0.75rem auto 0;
+}
+
+.contact-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 2.5rem;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 2.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.contact-info h3 {
+  font-size: 1.5rem;
+  color: #0f172a;
+  margin-bottom: 0.75rem;
+}
+
+.contact-info p {
+  color: #64748b;
+  line-height: 1.6;
+  margin-bottom: 1.75rem;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1.1rem;
+  color: #334155;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.info-icon {
+  color: #2563eb;
+  font-size: 1.2rem;
+  width: 24px;
+  text-align: center;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  color: #1e293b;
+  background-color: #f8fafc;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.form-input:focus {
+  border-color: #2563eb;
+  background-color: #ffffff;
+}
+
+.success-message {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+/* تنسيق نموذج صفحة اتصل بنا لترتيب الحقول عمودياً وبعرض كامل */
+.contact-form {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1.1rem !important;
+  width: 100% !important;
+}
+
+.form-input {
+  width: 100% !important;
+  padding: 0.85rem 1rem !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+  font-size: 0.95rem !important;
+  color: #1e293b !important;
+  background-color: #f8fafc !important;
+  outline: none !important;
+  transition: border-color 0.2s ease, background-color 0.2s ease !important;
+}
+
+.form-input:focus {
+  border-color: #2563eb !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+}
+/* تنسيق البطاقة البيضاء المحيطة بنموذج تسجيل الدخول */
+.auth-card {
+  max-width: 440px !important;
+  margin: 2rem auto !important;
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 18px !important;
+  padding: 2.25rem 2rem !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* توسيط عنوان ووصف بطاقة تسجيل الدخول */
+.auth-header {
+  text-align: center !important;
+  margin-bottom: 1.75rem !important;
+}
+
+/* ترتيب حقول تسجيل الدخول عمودياً بمسافات متساوية */
+.auth-form {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1.1rem !important;
+}
+
+/* حاوية حقل الإدخال لتثبيت الأيقونة بداخله */
+.input-group {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* تثبيت الأيقونة على يسار مربع الكتابة */
+.input-icon {
+  position: absolute !important;
+  left: 14px !important;
+  font-size: 1rem !important;
+}
+
+/* تنسيق مربع الكتابة مع ترك مسافة للأيقونة في اليسار */
+.auth-input {
+  width: 100% !important;
+  padding: 0.85rem 1rem 0.85rem 2.75rem !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 12px !important;
+  font-size: 0.95rem !important;
+  color: #1e293b !important;
+  background-color: #f8fafc !important;
+  outline: none !important;
+}
+
+/* تمييز إطار الحقل باللون الأزرق عند الكتابة فيه */
+.auth-input:focus {
+  border-color: #2563eb !important;
+  background-color: #ffffff !important;
+}
+
+/* تنسيق زر تسجيل الدخول الأزرق الكبير */
+.auth-submit-btn {
+  margin-top: 0.5rem !important;
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+  border: none !important;
+  padding: 0.9rem !important;
+  border-radius: 12px !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+}
+
+/* تنسيق تذييل بطاقة تسجيل الدخول بالأسفل */
+.auth-footer {
+  margin-top: 1.5rem !important;
+  padding-top: 1.25rem !important;
+  border-top: 1px solid #f1f5f9 !important;
+  text-align: center !important;
+  font-size: 0.92rem !important;
+  color: #64748b !important;
+}
+
+/* تنسيق زر التبديل النصي بين الدخول وإنشاء حساب */
+.auth-switch-btn {
+  background: none !important;
+  border: none !important;
+  color: #2563eb !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  text-decoration: underline !important;
+}
+/* تنسيق التذييل السفلي للموقع بالخلفية الداكنة */
+.footer {
+  background-color: #0f172a !important;
+  color: #94a3b8 !important;
+  padding: 2.5rem 2rem !important;
+  margin-top: auto !important;
+  border-top: 1px solid #1e293b !important;
+  width: 100% !important;
+}
+
+/* حاوية داخلية لتوزيع حقوق الملكية والروابط في الفوتر */
+.footer-container {
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 1rem !important;
+}
+
+/* تنسيق نص حقوق الملكية */
+.footer-text {
+  font-size: 0.9rem !important;
+  color: #94a3b8 !important;
+}
+
+/* ترتيب روابط الفوتر أفقياً بمسافة مناسبة */
+.footer-links {
+  display: flex !important;
+  gap: 1.5rem !important;
+}
+
+/* تنسيق روابط الفوتر باللون الفاتح */
+.footer-links a {
+  color: #cbd5e1 !important;
+  text-decoration: none !important;
+  font-size: 0.9rem !important;
+  transition: color 0.2s ease !important;
+}
+
+/* تغيير لون روابط الفوتر للأزرق الفاتح عند تمرير الفأرة */
+.footer-links a:hover {
+  color: #38bdf8 !important;
+}

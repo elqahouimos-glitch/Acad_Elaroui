@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ELAROUI Academy - Contact</title>
+    <!-- ربط ملفات التنسيق -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <!-- الشريط العلوي (الهيدر) -->
+    <header class="header">
+      <div class="header-container">
+        <a href="index.html" class="logo">
+          <img
+            src="assets/images/BGim.png"
+            alt="Elaroui Logo"
+            class="logo-img"
+          />
+          <span class="logo-text"
+            >ELARO<span class="logo-highlight">UI</span></span
+          >
+        </a>
+        <nav class="navbar">
+          <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li class="dropdown">
+              <button class="dropdown-btn" id="categoriesDropdownBtn">
+                Categories
+                <i class="fas fa-chevron-down" style="font-size: 12px"></i>
+              </button>
+              <ul class="dropdown-menu" id="categoriesDropdownMenu">
+                <li><a href="courses.html?category=all">All Categories</a></li>
+                <li><a href="courses.html?category=web">Web Development</a></li>
+                <li>
+                  <a href="courses.html?category=design">Graphic Design</a>
+                </li>
+                <li>
+                  <a href="courses.html?category=tools">Developer Tools</a>
+                </li>
+              </ul>
+            </li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html" class="active-link">Contact</a></li>
+            <li class="mobile-only-download" id="mobileAuthContainer">
+              <a href="login.html" class="download-btn"
+                ><i class="fas fa-user-circle"></i> Sign In</a
+              >
+            </li>
+          </ul>
+          <div class="nav-actions">
+            <div class="cart-widget" title="Selected Courses">
+              <div class="cart-icon-box">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+              </div>
+              <span class="cart-price" id="cartPrice">0 DH</span>
+            </div>
+            <div class="desktop-only-download" id="desktopAuthContainer">
+              <a href="login.html" class="download-btn"
+                ><i class="fas fa-user-circle"></i> Sign In</a
+              >
+            </div>
+            <button
+              class="mobile-menu-btn"
+              id="mobileMenuBtn"
+              aria-label="Toggle Menu"
+            >
+              <i class="fas fa-bars"></i>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- المحتوى الرئيسي لصفحة اتصل بنا -->
+    <main>
+      <section class="page-container">
+        <!-- ترويسة الصفحة -->
+        <div class="page-header">
+          <h2 class="page-title">Contact <span>Us</span></h2>
+          <p class="page-subtitle">
+            Have a question about a course or need guidance? Send us a message
+            anytime.
+          </p>
+        </div>
+
+        <!-- تقسيم الصفحة إلى معلومات التواصل ونموذج المراسلة -->
+        <div class="contact-wrapper">
+          <!-- قسم معلومات التواصل -->
+          <div class="contact-info">
+            <h3>Get in Touch</h3>
+            <p>
+              We are always happy to help you choose the right learning path.
+            </p>
+
+            <div class="info-item">
+              <i class="fas fa-envelope info-icon"></i>
+              <span>contact-elaroui@academy.com</span>
+            </div>
+
+            <div class="info-item">
+              <i class="fas fa-map-marker-alt info-icon"></i>
+              <span>Mohamadia , Morocco</span>
+            </div>
+          </div>
+
+          <!-- صندوق نموذج المراسلة -->
+          <div class="contact-form-box" id="contactFormBox">
+            <form id="contactForm" class="contact-form">
+              <input
+                type="text"
+                placeholder="Your Full Name"
+                required
+                class="form-input"
+              />
+              <input
+                type="email"
+                placeholder="Your Email Address"
+                required
+                class="form-input"
+              />
+              <textarea
+                rows="4"
+                placeholder="Write your message here..."
+                required
+                class="form-input"
+              ></textarea>
+              <button
+                type="submit"
+                class="download-btn"
+                style="justify-content: center; padding: 0.75rem; width: 100%"
+              >
+                <i class="fas fa-paper-plane"></i> Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- التذييل السفلي (الفوتر) -->
+    <footer class="footer">
+      <div class="footer-container">
+        <p class="footer-text">Copyright © 2026 Elaroui Website</p>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ربط ملفات الجافاسكريبت الأساسية -->
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+
+    <!-- كود تفاعل نموذج المراسلة -->
+    <script>
+      const contactFormBox = document.getElementById("contactFormBox");
+      const initialFormHtml = contactFormBox.innerHTML;
+
+      function attachContactSubmit() {
+        const form = document.getElementById("contactForm");
+        if (form) {
+          form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            contactFormBox.innerHTML = `
+            <div class="success-message">
+              <i class="fas fa-check-circle" style="font-size: 45px; color: #10b981;"></i>
+              <h3>Message Sent!</h3>
+              <p>Thank you for reaching out. We will get back to you soon.</p>
+              <button class="download-btn" onclick="resetContactForm()">Send Another Message</button>
+            </div>
+          `;
+          });
+        }
+      }
+
+      function resetContactForm() {
+        contactFormBox.innerHTML = initialFormHtml;
+        attachContactSubmit();
+      }
+
+      attachContactSubmit();
+    </script>
+  </body>
+</html>

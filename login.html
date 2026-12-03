@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ELAROUI Academy - Sign In</title>
+    <!-- <link href="https://googleapis.com" rel="stylesheet" /> -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <!-- الشريط العلوي -->
+    <header class="header">
+      <div class="header-container">
+        <a href="index.html" class="logo">
+          <img
+            src="assets/images/BGim.png"
+            alt="Elaroui Logo"
+            class="logo-img"
+          />
+          <span class="logo-text"
+            >ELARO<span class="logo-highlight">UI</span></span
+          >
+        </a>
+        <nav class="navbar">
+          <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li class="dropdown">
+              <button class="dropdown-btn" id="categoriesDropdownBtn">
+                Categories ▾
+              </button>
+              <ul class="dropdown-menu" id="categoriesDropdownMenu">
+                <li><a href="courses.html?category=all">All Categories</a></li>
+                <li><a href="courses.html?category=web">Web Development</a></li>
+                <li>
+                  <a href="courses.html?category=design">Graphic Design</a>
+                </li>
+                <li>
+                  <a href="courses.html?category=tools">Developer Tools</a>
+                </li>
+              </ul>
+            </li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li class="mobile-only-download" id="mobileAuthContainer">
+              <a href="login.html" class="download-btn">Sign In</a>
+            </li>
+          </ul>
+          <div class="nav-actions">
+            <div class="cart-widget" title="Selected Courses">
+              <div class="cart-icon-box">
+                🛒 <span class="cart-count" id="cartCount">0</span>
+              </div>
+              <span class="cart-price" id="cartPrice">0 DH</span>
+            </div>
+            <div class="desktop-only-download" id="desktopAuthContainer">
+              <a href="login.html" class="download-btn">Sign In</a>
+            </div>
+            <button
+              class="mobile-menu-btn"
+              id="mobileMenuBtn"
+              aria-label="Toggle Menu"
+            >
+              ☰
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- محتوى صفحة تسجيل الدخول -->
+    <main>
+      <section class="page-container">
+        <div class="auth-card">
+          <div class="auth-header">
+            <h2 class="page-title" id="authTitle">Welcome <span>Back</span></h2>
+            <p class="page-subtitle" id="authSubtitle">
+              Sign in to access your enrolled courses and track your progress.
+            </p>
+          </div>
+
+          <form id="authForm" class="auth-form">
+            <div class="input-group" id="nameInputGroup" style="display: none">
+              <span class="input-icon">👤</span>
+              <input
+                type="text"
+                id="fullNameInput"
+                placeholder="Full Name"
+                class="auth-input"
+              />
+            </div>
+
+            <div class="input-group">
+              <span class="input-icon">✉️</span>
+              <input
+                type="email"
+                id="emailInput"
+                placeholder="Email Address"
+                required
+                class="auth-input"
+              />
+            </div>
+
+            <div class="input-group">
+              <span class="input-icon">🔒</span>
+              <input
+                type="password"
+                id="passwordInput"
+                placeholder="Password"
+                required
+                class="auth-input"
+              />
+            </div>
+
+            <button type="submit" class="auth-submit-btn">
+              <span id="submitBtnText">Sign In</span> ➔
+            </button>
+          </form>
+
+          <div class="auth-footer">
+            <p>
+              <span id="switchPromptText">Don't have an account?</span>
+              <button type="button" class="auth-switch-btn" id="authSwitchBtn">
+                Sign Up
+              </button>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- التذييل السفلي -->
+    <footer class="footer">
+      <div class="footer-container">
+        <p class="footer-text">Copyright © 2026 Elaroui Website</p>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+  </body>
+</html>

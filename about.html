@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ELAROUI Academy - About</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-container">
+        <a href="index.html" class="logo">
+          <img
+            src="assets/images/BGim.png"
+            alt="Elaroui Logo"
+            class="logo-img"
+          />
+          <span class="logo-text"
+            >ELARO<span class="logo-highlight">UI</span></span
+          >
+        </a>
+        <nav class="navbar">
+          <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li class="dropdown">
+              <button class="dropdown-btn" id="categoriesDropdownBtn">
+                Categories
+                <i class="fas fa-chevron-down" style="font-size: 12px"></i>
+              </button>
+              <ul class="dropdown-menu" id="categoriesDropdownMenu">
+                <li><a href="courses.html?category=all">All Categories</a></li>
+                <li><a href="courses.html?category=web">Web Development</a></li>
+                <li>
+                  <a href="courses.html?category=design">Graphic Design</a>
+                </li>
+                <li>
+                  <a href="courses.html?category=tools">Developer Tools</a>
+                </li>
+              </ul>
+            </li>
+            <li><a href="about.html" class="active-link">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li class="mobile-only-download" id="mobileAuthContainer">
+              <a href="login.html" class="download-btn"
+                ><i class="fas fa-user-circle"></i> Sign In</a
+              >
+            </li>
+          </ul>
+          <div class="nav-actions">
+            <div class="cart-widget" title="Selected Courses">
+              <div class="cart-icon-box">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+              </div>
+              <span class="cart-price" id="cartPrice">0 DH</span>
+            </div>
+            <div class="desktop-only-download" id="desktopAuthContainer">
+              <a href="login.html" class="download-btn"
+                ><i class="fas fa-user-circle"></i> Sign In</a
+              >
+            </div>
+            <button
+              class="mobile-menu-btn"
+              id="mobileMenuBtn"
+              aria-label="Toggle Menu"
+            >
+              <i class="fas fa-bars"></i>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-container">
+        <div class="page-header">
+          <h2 class="page-title">About <span>ELAROUI</span> Academy</h2>
+          <p class="page-subtitle">
+            Empowering beginners and creators with practical, hands-on skills in
+            web development and design.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card">
+            <i class="fas fa-laptop-code about-icon"></i>
+            <h3>Practical Learning</h3>
+            <p>
+              Learn by building real projects step by step rather than
+              memorizing dry theory.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <i class="fas fa-graduation-cap about-icon"></i>
+            <h3>Beginner Friendly</h3>
+            <p>
+              Clear explanations designed specifically for students starting
+              their tech journey.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <i class="fas fa-users about-icon"></i>
+            <h3>Community Driven</h3>
+            <p>
+              Continuous support and modern curricula updated with the latest
+              industry tools.
+            </p>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 2.5rem">
+          <a href="courses.html" class="hero-btn" style="margin: 0 auto"
+            >Browse Our Courses</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-container">
+        <p class="footer-text">Copyright © 2026 Elaroui Website</p>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/auth.js"></script>
+  </body>
+</html>

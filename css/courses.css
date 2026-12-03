@@ -1,0 +1,228 @@
+/* حاوية قسم البحث وأزرار الفلترة أعلى صفحة الدورات */
+.controls-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+/* صندوق البحث لتحديد موضع الأيقونة بداخله */
+.search-box {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+}
+
+/* أيقونة العدسة المكبرة داخل شريط البحث */
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  font-size: 1rem;
+}
+
+/* تنسيق حقل البحث الدائري */
+.search-input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.8rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 25px;
+  background-color: #ffffff;
+  font-size: 0.95rem;
+  color: #1e293b;
+  outline: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* تأثير التركيز عند الكتابة في حقل البحث */
+.search-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* حاوية أزرار تصفية الدورات حسب المستوى */
+.filter-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+/* تنسيق زر الفلترة العادي */
+.filter-btn {
+  background-color: #ffffff;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  padding: 0.5rem 1.25rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* تغيير إطار ولون زر الفلترة عند تمرير الفأرة */
+.filter-btn:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+/* تمييز زر الفلترة المختار حالياً باللون الأزرق */
+.filter-btn.active {
+  background-color: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+/* تنسيق رسالة عدم وجود نتائج مطابقة للبحث */
+.no-results {
+  text-align: center;
+  color: #64748b;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 3rem;
+}
+
+/* شبكة عرض بطاقات الدورات بشكل متجاوب */
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.75rem;
+  margin-top: 1.5rem;
+}
+
+/* تصميم بطاقة الدورة الواحدة */
+.course-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+/* رفع بطاقة الدورة للأعلى قليلاً عند تمرير الفأرة */
+.course-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.12);
+}
+
+/* الشريط العلوي الرمادي داخل البطاقة الذي يضم الأيقونة والمستوى */
+.card-banner {
+  background-color: rgb(233, 233, 233);
+  height: 95px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* المربع الأبيض الذي يحتوي على أيقونة الدورة */
+.course-icon {
+  background-color: #ffffff;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 30px;
+}
+
+/* شارة مستوى الدورة (مبتدئ، متوسط، إلخ) */
+.course-level {
+  background-color: #ffffff;
+  color: #0f172a;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  border: 1px solid #cbd5e1;
+}
+
+/* جسم البطاقة الذي يضم العنوان والتفاصيل والسعر */
+.card-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.75rem;
+}
+
+/* عنوان اسم الدورة */
+.course-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* شريط معلومات عدد الدروس والمدة الزمنية */
+.course-meta {
+  display: flex;
+  justify-content: space-between;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+/* تنسيق كل عنصر معلومة مع أيقونته */
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* الجزء السفلي للبطاقة (السعر وزر التسجيل) */
+.card-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* تنسيق سعر الدورة بالدرهم */
+.course-price {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+/* تنسيق زر التسجيل الأزرق في البطاقة */
+.enroll-btn {
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.2s ease;
+}
+
+/* تغميق زر التسجيل عند تمرير الفأرة */
+.enroll-btn:hover {
+  background-color: #1d4ed8;
+}
+
+/* تحويل لون الزر للأخضر عند إضافة الدورة للسلة */
+.enroll-btn.added {
+  background-color: #10b981;
+  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+}
+
+/* تغميق اللون الأخضر عند تمرير الفأرة على زر مضاف */
+.enroll-btn.added:hover {
+  background-color: #059669;
+}

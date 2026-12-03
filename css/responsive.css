@@ -1,0 +1,143 @@
+/* إخفاء زر قائمة الموبايل وزر الدخول الخاص بالموبايل على الشاشات الكبيرة */
+.mobile-menu-btn,
+.mobile-only-download {
+  display: none !important;
+}
+
+/* تعديلات مقاسات الشاشات المتوسطة (التابلت الأقل من 992 بكسل) */
+@media (max-width: 992px) {
+  .header { padding: 0.8rem 1.25rem; }
+  .navbar { gap: 1rem; }
+  .nav-links { gap: 1.1rem; }
+  .hero-title { font-size: 2.4rem; }
+}
+
+/* تعديلات شاشات الهواتف الذكية (الأقل من 768 بكسل) */
+@media (max-width: 768px) {
+  /* تقليل الهوامش الجانبية للهيدر في الهاتف */
+  .header { padding: 0.75rem 1rem !important; }
+  /* إبقاء الشعار والأيقونات في صف واحد متباعد */
+  .header-container { flex-direction: row !important; justify-content: space-between !important; align-items: center !important; }
+  /* تصغير خط الشعار ليناسب شاشة الهاتف */
+  .logo { font-size: 1.15rem !important; gap: 0.45rem !important; }
+  /* تصغير صورة الشعار الدائرية في الهاتف */
+  .logo-img { width: 34px !important; height: 34px !important; }
+  /* تقليل المسافة بين عناصر التنقل */
+  .navbar { gap: 0.5rem !important; }
+  /* تنسيق حاوية السلة وزر القائمة */
+  .nav-actions { display: flex !important; align-items: center !important; gap: 0.6rem !important; }
+  /* تصغير حجم كبسولة السلة في الهاتف */
+  .cart-widget { padding: 0.35rem 0.65rem !important; gap: 0.45rem !important; }
+  /* تصغير خط السعر في السلة */
+  .cart-price { font-size: 0.8rem !important; }
+
+  /* إظهار زر القائمة الجانبية (الهامبرغر) وتنسيقه */
+  .mobile-menu-btn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+    background-color: #eff6ff !important;
+    border: 1px solid #bfdbfe !important;
+    color: #2563eb !important;
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 10px !important;
+    cursor: pointer;
+  }
+
+  /* تغيير لون زر القائمة عند لمسه */
+  .mobile-menu-btn:hover { background-color: #2563eb !important; color: #ffffff !important; }
+  /* إخفاء زر تسجيل الدخول العلوي المخصص للكمبيوتر */
+  .desktop-only-download { display: none !important; }
+
+  /* إظهار زر تسجيل الدخول داخل القائمة المنسدلة للهاتف */
+  .mobile-only-download {
+    display: flex !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    margin-top: 0.75rem !important;
+    padding-top: 0.75rem !important;
+    border-top: 1px solid #f1f5f9 !important;
+  }
+
+  /* جعل زر الدخول بعرض كامل داخل قائمة الهاتف */
+  .mobile-only-download .download-btn {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    color: #ffffff !important;
+    background-color: #2563eb !important;
+    padding: 0.7rem 1rem !important;
+    border-radius: 10px !important;
+  }
+
+  /* تحويل قائمة الروابط إلى قائمة عمودية منسدلة أسفل الهيدر */
+  .nav-links {
+    display: none !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    background-color: #ffffff !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.5rem !important;
+    padding: 1.25rem 1.5rem !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.12) !important;
+    z-index: 150 !important;
+  }
+
+  /* إظهار قائمة الهاتف عند الضغط على زر القائمة */
+  .nav-links.mobile-open { display: flex !important; }
+  /* جعل كل عنصر رابط يأخذ العرض الكامل */
+  .nav-links li { width: 100% !important; }
+  /* تكبير مساحة الضغط على روابط الهاتف */
+  .nav-links > li > a, .dropdown-btn { display: flex !important; width: 100% !important; padding: 0.5rem 0 !important; font-size: 1rem !important; color: #334155 !important; }
+
+  /* دمج القائمة الفرعية للأقسام بسلاسة داخل قائمة الهاتف */
+  .dropdown-menu {
+    position: static !important;
+    box-shadow: none !important;
+    border: none !important;
+    background-color: #f8fafc !important;
+    border-radius: 8px !important;
+    margin-top: 0.35rem !important;
+    padding: 0.4rem 0.75rem !important;
+    width: 100% !important;
+  }
+
+  /* تغيير صورة خلفية الواجهة الرئيسية للصورة المخصصة للهاتف */
+  .hero-section {
+    background-image: url("../assets/images/BGmobaile.png") !important;
+    background-position: center top !important;
+    padding: 1.5rem 1rem !important;
+  }
+
+  /* تصغير عنوان الواجهة الرئيسية ليناسب شاشة الهاتف */
+  .hero-title { font-size: 1.9rem !important; line-height: 1.3 !important; }
+  /* تصغير نص الوصف في الواجهة الرئيسية */
+  .hero-description { font-size: 0.98rem !important; line-height: 1.65 !important; }
+  /* ضبط عرض زر استكشاف الدورات في الهاتف */
+  .hero-btn { width: 100% !important; max-width: 280px !important; justify-content: center !important; padding: 0.85rem 1.5rem !important; }
+
+  /* تقليل هوامش الصفحات الداخلية في الهاتف */
+  .page-container { padding: 1.5rem 1rem !important; }
+  /* تصغير عناوين الصفحات الداخلية */
+  .page-title { font-size: 1.75rem !important; }
+  /* جعل نموذج التواصل ومعلوماته في عمود واحد */
+  .contact-wrapper { grid-template-columns: 1fr !important; padding: 1.25rem !important; gap: 1.5rem !important; }
+
+  /* عرض بطاقات الدورات في عمود واحد على الهاتف */
+  .courses-grid { grid-template-columns: 1fr !important; }
+  /* تقليل المسافة بين أزرار الفلترة */
+  .filter-buttons { gap: 0.45rem !important; }
+  /* تصغير حجم أزرار الفلترة في الهاتف */
+  .filter-btn { padding: 0.4rem 0.85rem !important; font-size: 0.85rem !important; }
+  /* ترتيب عناصر الفوتر عمودياً وتوسيطها */
+  .footer-container { flex-direction: column !important; text-align: center !important; gap: 0.75rem !important; }
+}
