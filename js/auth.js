@@ -1,23 +1,22 @@
 function updateAuthHeader() {
   const currentUser = localStorage.getItem("elaroui_user");
   const desktopAuthContainer = document.getElementById("desktopAuthContainer");
-  const mobileAuthContainer = document.getElementById("mobileAuthContainer");
 
   if (!currentUser) {
     if (desktopAuthContainer) {
       desktopAuthContainer.innerHTML =
         '<a href="login.html" class="download-btn">Sign In</a>';
     }
-    if (mobileAuthContainer) {
-      mobileAuthContainer.innerHTML =
-        '<a href="login.html" class="download-btn">Sign In</a>';
-    }
     return;
   }
 
+  const shortName = currentUser.trim().split(/\s+/)[0] || currentUser;
+
   const createGreeting = () => {
     const greeting = document.createElement("span");
-    greeting.textContent = `مرحباً، ${currentUser}`;
+    greeting.textContent = `مرحباً، ${shortName}`;
+    greeting.title = currentUser;
+    greeting.className = "auth-user-name";
     greeting.dir = "rtl";
     greeting.style.cssText =
       "font-weight:700;color:#2563eb;font-size:0.9rem;";
@@ -42,14 +41,6 @@ function updateAuthHeader() {
       "display:flex;align-items:center;gap:8px;";
     controls.append(createGreeting(), createLogoutButton());
     desktopAuthContainer.replaceChildren(controls);
-  }
-
-  if (mobileAuthContainer) {
-    const controls = document.createElement("div");
-    controls.style.cssText =
-      "display:flex;align-items:center;justify-content:space-between;gap:0.75rem;width:100%;";
-    controls.append(createGreeting(), createLogoutButton());
-    mobileAuthContainer.replaceChildren(controls);
   }
 }
 
@@ -106,11 +97,8 @@ document.addEventListener("DOMContentLoaded", () => {
         : email.split("@")[0];
     const username = name || "User";
 
-    localStorage.setItem("elaroui_user", username);
     localStorage.setItem("elaroui_user_email", email);
-    updateAuthHeader();
-    authSubtitle.textContent = isSignUp
-      ? "تم إنشاء الحساب وتسجيل الدخول بنجاح."
-      : "تم تسجيل الدخول بنجاح.";
+    localStorage.setItem("elaroui_user", username);
+    window.location.href = "courses.html";
   });
 });
