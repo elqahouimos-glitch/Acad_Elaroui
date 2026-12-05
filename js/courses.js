@@ -244,21 +244,21 @@ function renderCourses() {
             <span class="course-icon" style="color: ${course.color}; border: 2px solid ${course.color};">
               ${course.iconHtml}
             </span>
-            <span class="course-level">${course.level}</span>
+            <span class="course-level">${window.langText(`courses.level.${course.level === "Beginner" ? "beginner" : course.level === "Intermediate" ? "intermediate" : "all"}`)}</span>
           </div>
 
           <div class="card-body">
             <h3 class="course-title">${course.title}</h3>
 
             <div class="course-meta">
-              <p class="meta-item">📖 ${course.lessons} Lessons</p>
-              <p class="meta-item">⏱️ ${course.duration}</p>
+              <p class="meta-item">📖 ${course.lessons} ${window.langText("courses.lessons")}</p>
+              <p class="meta-item">⏱️ ${course.duration.replace("Hours", window.langText("courses.hours"))}</p>
             </div>
 
             <div class="card-footer">
               <span class="course-price">${course.price} DH</span>
               <button onclick="toggleCourseInCart(${course.id})" class="enroll-btn ${isAdded ? "added" : ""}">
-                ${isAdded ? "✓ Added" : "Enroll Now"}
+                ${window.langText(isAdded ? "courses.added" : "courses.enroll")}
               </button>
             </div>
           </div>
@@ -281,6 +281,8 @@ document.addEventListener("DOMContentLoaded", () => {
       searchQuery = e.target.value;
       renderCourses();
     });
+
+    document.addEventListener("elaroui:languagechange", renderCourses);
   }
 
   // تفعيل زر المستوى عند الضغط عليه وإعادة رسم البطاقات

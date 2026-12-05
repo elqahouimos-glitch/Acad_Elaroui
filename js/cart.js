@@ -21,6 +21,7 @@ let cartModalTotal;
 let cartModalSuccess;
 let completeEnrollmentButton;
 let lastFocusedElement;
+let completedEnrollmentCount = 0;
 
 function loadSavedCourseDetails() {
   const savedDetails = localStorage.getItem(CART_DETAILS_KEY);
@@ -103,7 +104,7 @@ function updateCartUI() {
     if (countEl) countEl.textContent = selectedCourseIds.length;
   }
 
-  if (priceEl) priceEl.textContent = `${total} DH`;
+  if (priceEl) priceEl.textContent = `${total} ${window.langText("currency")}`;
 
   if (cartWidget) {
     cartWidget.style.cursor = "pointer";
@@ -113,7 +114,10 @@ function updateCartUI() {
     cartWidget.setAttribute("aria-controls", "cartModalOverlay");
     cartWidget.setAttribute(
       "aria-label",
-      `Open shopping cart, ${selectedCourseIds.length} courses, ${total} DH`,
+      window.langText("cart.open", {
+        count: selectedCourseIds.length,
+        total: `${total} ${window.langText("currency")}`,
+      }),
     );
   }
 
@@ -155,10 +159,10 @@ function createCartModal() {
     <section class="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
       <header class="cart-modal-header">
         <div>
-          <h2 id="cartModalTitle">Your Shopping Cart</h2>
-          <p>Review your selected courses before enrollment.</p>
+          <h2 id="cartModalTitle">${window.langText("cart.title")}</h2>
+          <p>${window.langText("cart.description")}</p>
         </div>
-        <button class="cart-modal-close" type="button" aria-label="Close cart">&times;</button>
+        <button class="cart-modal-close" type="button" aria-label="${window.langText("cart.close")}">&times;</button>
       </header>
       <div class="cart-modal-body">
         <div class="cart-modal-items"></div>
@@ -166,10 +170,10 @@ function createCartModal() {
       </div>
       <footer class="cart-modal-footer">
         <div class="cart-modal-total">
-          <span>Total</span>
+          <span class="cart-total-label">${window.langText("cart.total")}</span>
           <strong class="cart-modal-total-value"></strong>
         </div>
-        <button class="cart-complete-btn" type="button">Complete Enrollment</button>
+        <button class="cart-complete-btn" type="button">${window.langText("cart.complete")}</button>
       </footer>
     </section>
   `;
@@ -200,12 +204,14 @@ function renderCartModal() {
   if (selectedCourseIds.length === 0) {
     const emptyMessage = document.createElement("p");
     emptyMessage.className = "cart-modal-empty";
-    emptyMessage.textContent = "Your cart is currently empty";
+    emptyMessage.textContent = window.langText("cart.empty");
     cartModalItems.appendChild(emptyMessage);
   } else {
     selectedCourseIds.forEach((courseId) => {
       const course = details[courseId];
-      const title = course ? course.title : `Course #${courseId}`;
+      const title = course
+        ? course.title
+        : window.langText("cart.unknownCourse", { id: courseId });
       const row = document.createElement("div");
       row.className = "cart-modal-item";
 
@@ -214,14 +220,19 @@ function renderCartModal() {
       const name = document.createElement("strong");
       name.textContent = title;
       const price = document.createElement("span");
-      price.textContent = course ? `${course.price} DH` : "Price unavailable";
+      price.textContent = course
+        ? `${course.price} ${window.langText("currency")}`
+        : window.langText("cart.priceUnavailable");
       info.append(name, price);
 
       const removeButton = document.createElement("button");
       removeButton.className = "cart-remove-btn";
       removeButton.type = "button";
       removeButton.textContent = "×";
-      removeButton.setAttribute("aria-label", `Remove ${title} from cart`);
+      removeButton.setAttribute(
+        "aria-label",
+        window.langText("cart.remove", { title }),
+      );
       removeButton.addEventListener("click", () =>
         toggleCourseInCart(courseId),
       );
@@ -231,8 +242,17 @@ function renderCartModal() {
     });
   }
 
-  cartModalTotal.textContent = `${total} DH`;
+  cartModalTotal.textContent = `${total} ${window.langText("currency")}`;
   completeEnrollmentButton.disabled = selectedCourseIds.length === 0;
+
+  if (cartModalSuccess && !cartModalSuccess.hidden && completedEnrollmentCount) {
+    cartModalSuccess.textContent = window.langText("cart.success", {
+      count: completedEnrollmentCount,
+      courses: window.langText(
+        completedEnrollmentCount === 1 ? "cart.course" : "cart.courses",
+      ),
+    });
+  }
 }
 
 function openCartModal() {
@@ -259,15 +279,17 @@ function completeEnrollment() {
   if (selectedCourseIds.length === 0) return;
 
   if (!localStorage.getItem("elaroui_user")) {
-    window.alert("Please sign in before completing your enrollment.");
+    window.alert(window.langText("cart.signInFirst"));
     window.location.href = "./login.html";
     return;
   }
 
   const courseCount = selectedCourseIds.length;
-  cartModalSuccess.textContent =
-    `Enrollment successful! You are enrolled in ${courseCount} ` +
-    `${courseCount === 1 ? "course" : "courses"}.`;
+  completedEnrollmentCount = courseCount;
+  cartModalSuccess.textContent = window.langText("cart.success", {
+    count: courseCount,
+    courses: window.langText(courseCount === 1 ? "cart.course" : "cart.courses"),
+  });
   cartModalSuccess.hidden = false;
 
   selectedCourseIds = [];
@@ -306,3 +328,17 @@ function initializeCart() {
 }
 
 document.addEventListener("DOMContentLoaded", initializeCart);
+document.addEventListener("elaroui:languagechange", () => {
+  if (cartModalOverlay) {
+    const closeButton = cartModalOverlay.querySelector(".cart-modal-close");
+    const header = cartModalOverlay.querySelector(".cart-modal-header");
+    header.querySelector("h2").textContent = window.langText("cart.title");
+    header.querySelector("p").textContent = window.langText("cart.description");
+    closeButton.setAttribute("aria-label", window.langText("cart.close"));
+    cartModalOverlay.querySelector(".cart-total-label").textContent =
+      window.langText("cart.total");
+    completeEnrollmentButton.textContent = window.langText("cart.complete");
+    renderCartModal();
+  }
+  updateCartUI();
+});

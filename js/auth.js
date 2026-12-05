@@ -4,8 +4,7 @@ function updateAuthHeader() {
 
   if (!currentUser) {
     if (desktopAuthContainer) {
-      desktopAuthContainer.innerHTML =
-        '<a href="login.html" class="download-btn">Sign In</a>';
+      desktopAuthContainer.innerHTML = `<a href="login.html" class="download-btn">${window.langText("nav.signIn")}</a>`;
     }
     return;
   }
@@ -14,10 +13,10 @@ function updateAuthHeader() {
 
   const createGreeting = () => {
     const greeting = document.createElement("span");
-    greeting.textContent = `مرحباً، ${shortName}`;
+    greeting.textContent = window.langText("nav.greeting", { name: shortName });
     greeting.title = currentUser;
     greeting.className = "auth-user-name";
-    greeting.dir = "rtl";
+    greeting.dir = document.documentElement.dir;
     greeting.style.cssText =
       "font-weight:700;color:#2563eb;font-size:0.9rem;";
     return greeting;
@@ -26,8 +25,8 @@ function updateAuthHeader() {
   const createLogoutButton = () => {
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = "Logout";
-    button.title = "Logout";
+    button.textContent = window.langText("nav.logout");
+    button.title = window.langText("nav.logout");
     button.className = "auth-logout-btn";
     button.style.cssText =
       "background:#ef4444;color:#fff;border:0;border-radius:8px;padding:0.55rem 0.8rem;font-size:0.9rem;font-weight:600;cursor:pointer;";
@@ -69,21 +68,41 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let isSignUp = false;
 
-  authSwitchBtn.addEventListener("click", () => {
-    isSignUp = !isSignUp;
+  const updateAuthFormLanguage = () => {
     nameInputGroup.style.display = isSignUp ? "flex" : "none";
     fullNameInput.required = isSignUp;
-    authTitle.innerHTML = isSignUp
-      ? 'Create <span>Account</span>'
-      : 'Welcome <span>Back</span>';
-    authSubtitle.textContent = isSignUp
-      ? "Create an account to access your courses and track your progress."
-      : "Sign in to access your enrolled courses and track your progress.";
-    submitBtnText.textContent = isSignUp ? "Sign Up" : "Sign In";
-    switchPromptText.textContent = isSignUp
-      ? "Already have an account?"
-      : "Don't have an account?";
-    authSwitchBtn.textContent = isSignUp ? "Sign In" : "Sign Up";
+    if (window.getLanguage() === "ar") {
+      authTitle.innerHTML = isSignUp
+        ? "<span>إنشاء</span> <span>حساب</span>"
+        : "مرحباً <span>بعودتكم</span>";
+    } else {
+      authTitle.innerHTML = isSignUp
+        ? 'Create <span>Account</span>'
+        : 'Welcome <span>Back</span>';
+    }
+    authSubtitle.textContent = window.langText(
+      isSignUp ? "auth.signUpSubtitle" : "auth.signInSubtitle",
+    );
+    submitBtnText.textContent = window.langText(
+      isSignUp ? "auth.signUp" : "auth.signIn",
+    );
+    switchPromptText.textContent = window.langText(
+      isSignUp ? "auth.switchToSignIn" : "auth.switchToSignUp",
+    );
+    authSwitchBtn.textContent = window.langText(
+      isSignUp ? "auth.signIn" : "auth.signUp",
+    );
+  };
+
+  updateAuthFormLanguage();
+  authSwitchBtn.addEventListener("click", () => {
+    isSignUp = !isSignUp;
+    updateAuthFormLanguage();
+  });
+
+  document.addEventListener("elaroui:languagechange", () => {
+    updateAuthHeader();
+    updateAuthFormLanguage();
   });
 
   authForm.addEventListener("submit", (event) => {

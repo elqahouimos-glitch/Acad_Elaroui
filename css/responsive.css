@@ -99,6 +99,17 @@
     z-index: 150 !important;
   }
 
+  [dir="rtl"] .nav-links {
+    align-items: stretch !important;
+    text-align: right !important;
+  }
+
+  [dir="rtl"] .nav-links > li > a,
+  [dir="rtl"] .dropdown-btn {
+    justify-content: flex-start !important;
+    text-align: right !important;
+  }
+
   /* إظهار قائمة الهاتف عند الضغط على زر القائمة */
   .nav-links.mobile-open { display: flex !important; }
   /* جعل كل عنصر رابط يأخذ العرض الكامل */
@@ -116,6 +127,10 @@
     margin-top: 0.35rem !important;
     padding: 0.4rem 0.75rem !important;
     width: 100% !important;
+  }
+
+  [dir="rtl"] .dropdown-menu {
+    text-align: right !important;
   }
 
   /* تغيير صورة خلفية الواجهة الرئيسية للصورة المخصصة للهاتف */
@@ -147,6 +162,11 @@
   .filter-btn { padding: 0.4rem 0.85rem !important; font-size: 0.85rem !important; }
   /* ترتيب عناصر الفوتر عمودياً وتوسيطها */
   .footer-container { flex-direction: column !important; text-align: center !important; gap: 0.75rem !important; }
+
+  [dir="rtl"] .header-container,
+  [dir="rtl"] .nav-actions {
+    direction: rtl;
+  }
 }
 
 @media (max-width: 480px) {
@@ -160,6 +180,10 @@
   .logo-img { width: 28px !important; height: 28px !important; }
   .navbar { gap: 0.25rem !important; }
   .nav-actions { gap: 0.3rem !important; }
+  .lang-toggle-btn {
+    padding: 0.3rem 0.45rem !important;
+    font-size: 0.7rem !important;
+  }
   .cart-widget {
     padding: 0.3rem 0.6rem !important;
     font-size: 0.75rem !important;
@@ -182,4 +206,5 @@
 @media (max-width: 380px) {
   .cart-price { display: none !important; }
   .mobile-menu-btn { width: 32px !important; height: 32px !important; }
+  .lang-toggle-btn { padding: 0.25rem 0.4rem !important; }
 }

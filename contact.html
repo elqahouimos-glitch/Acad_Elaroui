@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" translate="no">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ELAROUI Academy - Contact</title>
+    <meta name="google" content="notranslate" />
+    <title data-i18n="title.contact">ELAROUI Academy - Contact</title>
     <!-- ربط ملفات التنسيق -->
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/responsive.css" />
@@ -24,44 +25,46 @@
         </a>
         <nav class="navbar">
           <ul class="nav-links" id="navLinks">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="courses.html">Courses</a></li>
+            <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="courses.html" data-i18n="nav.courses">Courses</a></li>
             <li class="dropdown">
               <button class="dropdown-btn" id="categoriesDropdownBtn">
-                Categories
+                <span data-i18n="nav.categories">Categories</span>
                 <i class="fas fa-chevron-down" style="font-size: 12px"></i>
               </button>
               <ul class="dropdown-menu" id="categoriesDropdownMenu">
-                <li><a href="courses.html?category=all">All Categories</a></li>
-                <li><a href="courses.html?category=web">Web Development</a></li>
+                <li><a href="courses.html?category=all" data-i18n="nav.allCategories">All Categories</a></li>
+                <li><a href="courses.html?category=web" data-i18n="nav.webDevelopment">Web Development</a></li>
                 <li>
-                  <a href="courses.html?category=design">Graphic Design</a>
+                  <a href="courses.html?category=design" data-i18n="nav.graphicDesign">Graphic Design</a>
                 </li>
                 <li>
-                  <a href="courses.html?category=tools">Developer Tools</a>
+                  <a href="courses.html?category=tools" data-i18n="nav.developerTools">Developer Tools</a>
                 </li>
               </ul>
             </li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="contact.html" class="active-link">Contact</a></li>
+            <li><a href="about.html" data-i18n="nav.about">About</a></li>
+            <li><a href="contact.html" class="active-link" data-i18n="nav.contact">Contact</a></li>
           </ul>
           <div class="nav-actions">
-            <div class="cart-widget" title="Selected Courses">
+            <div class="cart-widget" title="Selected Courses" data-i18n-title="cart.selectedCourses">
               <div class="cart-icon-box">
                 <i class="fas fa-shopping-cart"></i>
                 <span class="cart-count" id="cartCount">0</span>
               </div>
               <span class="cart-price" id="cartPrice">0 MAD</span>
             </div>
+            <button type="button" class="lang-toggle-btn" id="langToggleBtn" aria-label="Change language">عربي</button>
             <div class="header-auth-container" id="desktopAuthContainer">
               <a href="login.html" class="download-btn"
-                ><i class="fas fa-user-circle"></i> Sign In</a
+                ><i class="fas fa-user-circle"></i> <span data-i18n="nav.signIn">Sign In</span></a
               >
             </div>
             <button
               class="mobile-menu-btn"
               id="mobileMenuBtn"
               aria-label="Toggle Menu"
+              data-i18n-aria-label="nav.toggleMenu"
             >
               <i class="fas fa-bars"></i>
             </button>
@@ -75,8 +78,8 @@
       <section class="page-container">
         <!-- ترويسة الصفحة -->
         <div class="page-header">
-          <h2 class="page-title">Contact <span>Us</span></h2>
-          <p class="page-subtitle">
+          <h2 class="page-title" data-i18n-html="contact.title">Contact <span>Us</span></h2>
+          <p class="page-subtitle" data-i18n="contact.subtitle">
             Have a question about a course or need guidance? Send us a message
             anytime.
           </p>
@@ -86,8 +89,8 @@
         <div class="contact-wrapper">
           <!-- قسم معلومات التواصل -->
           <div class="contact-info">
-            <h3>Get in Touch</h3>
-            <p>
+            <h3 data-i18n="contact.getInTouch">Get in Touch</h3>
+            <p data-i18n="contact.help">
               We are always happy to help you choose the right learning path.
             </p>
 
@@ -98,7 +101,7 @@
 
             <div class="info-item">
               <i class="fas fa-map-marker-alt info-icon"></i>
-              <span>Mohamadia , Morocco</span>
+              <span data-i18n="contact.location">Mohamadia, Morocco</span>
             </div>
           </div>
 
@@ -108,18 +111,27 @@
               <input
                 type="text"
                 placeholder="Your Full Name"
+                data-i18n-placeholder="contact.name"
+                data-i18n-aria-label="contact.name"
+                aria-label="Your Full Name"
                 required
                 class="form-input"
               />
               <input
                 type="email"
                 placeholder="Your Email Address"
+                data-i18n-placeholder="contact.email"
+                data-i18n-aria-label="contact.email"
+                aria-label="Your Email Address"
                 required
                 class="form-input"
               />
               <textarea
                 rows="4"
                 placeholder="Write your message here..."
+                data-i18n-placeholder="contact.message"
+                data-i18n-aria-label="contact.message"
+                aria-label="Write your message here"
                 required
                 class="form-input"
               ></textarea>
@@ -128,7 +140,7 @@
                 class="download-btn"
                 style="justify-content: center; padding: 0.75rem; width: 100%"
               >
-                <i class="fas fa-paper-plane"></i> Send Message
+                <i class="fas fa-paper-plane"></i> <span data-i18n="contact.send">Send Message</span>
               </button>
             </form>
           </div>
@@ -139,15 +151,16 @@
     <!-- التذييل السفلي (الفوتر) -->
     <footer class="footer">
       <div class="footer-container">
-        <p class="footer-text">Copyright © 2026 Elaroui Website</p>
+        <p class="footer-text" data-i18n="footer.copyright">Copyright © 2026 Elaroui Website</p>
         <div class="footer-links">
-          <a href="#">Privacy Policy</a>
-          <a href="contact.html">Contact Us</a>
+          <a href="#" data-i18n="footer.privacy">Privacy Policy</a>
+          <a href="contact.html" data-i18n="footer.contact">Contact Us</a>
         </div>
       </div>
     </footer>
 
     <!-- ربط ملفات الجافاسكريبت الأساسية -->
+    <script src="js/lang.js"></script>
     <script src="js/main.js"></script>
     <script src="js/cart.js"></script>
     <script src="js/auth.js"></script>
@@ -165,17 +178,19 @@
             contactFormBox.innerHTML = `
             <div class="success-message">
               <i class="fas fa-check-circle" style="font-size: 45px; color: #10b981;"></i>
-              <h3>Message Sent!</h3>
-              <p>Thank you for reaching out. We will get back to you soon.</p>
-              <button class="download-btn" onclick="resetContactForm()">Send Another Message</button>
+              <h3 data-i18n="contact.sentTitle">${window.langText("contact.sentTitle")}</h3>
+              <p data-i18n="contact.sentText">${window.langText("contact.sentText")}</p>
+              <button class="download-btn" onclick="resetContactForm()" data-i18n="contact.sendAnother">${window.langText("contact.sendAnother")}</button>
             </div>
           `;
+            window.applyLanguage();
           });
         }
       }
 
       function resetContactForm() {
         contactFormBox.innerHTML = initialFormHtml;
+        window.applyLanguage();
         attachContactSubmit();
       }
 
