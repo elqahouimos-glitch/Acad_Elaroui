@@ -99,6 +99,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     localStorage.setItem("elaroui_user_email", email);
     localStorage.setItem("elaroui_user", username);
-    window.location.href = "courses.html";
+    window.location.replace("./courses.html");
   });
 });
