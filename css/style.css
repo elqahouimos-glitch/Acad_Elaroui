@@ -245,6 +245,7 @@ main {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  cursor: pointer;
   background-color: #f8fafc;
   border: 1px solid #cbd5e1;
   padding: 0.4rem 0.9rem;
@@ -772,4 +773,228 @@ main {
 /* تغيير لون روابط الفوتر للأزرق الفاتح عند تمرير الفأرة */
 .footer-links a:hover {
   color: #38bdf8 !important;
+}
+
+.cart-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.68);
+  backdrop-filter: blur(6px);
+}
+
+.cart-modal-overlay.is-open {
+  display: flex;
+}
+
+.cart-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 540px);
+  max-height: min(86vh, 720px);
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.3);
+}
+
+.cart-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.35rem 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.cart-modal-header h2 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 1.35rem;
+}
+
+.cart-modal-header p {
+  margin: 0.35rem 0 0;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.cart-modal-close {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: #475569;
+  background: #f1f5f9;
+  border: 0;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cart-modal-close:hover {
+  color: #ffffff;
+  background: #2563eb;
+}
+
+.cart-modal-body {
+  min-height: 100px;
+  overflow-y: auto;
+  padding: 1rem 1.5rem;
+}
+
+.cart-modal-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.cart-modal-empty {
+  margin: 1.5rem 0;
+  color: #64748b;
+  text-align: center;
+}
+
+.cart-modal-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.cart-modal-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.cart-modal-item-info strong {
+  overflow-wrap: anywhere;
+  color: #0f172a;
+}
+
+.cart-modal-item-info span {
+  color: #2563eb;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.cart-remove-btn {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  color: #64748b;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.cart-remove-btn:hover {
+  color: #ffffff;
+  background: #ef4444;
+  border-color: #ef4444;
+}
+
+.cart-modal-success {
+  margin: 1rem 0 0;
+  padding: 0.85rem 1rem;
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.cart-modal-success[hidden] {
+  display: none;
+}
+
+.cart-modal-footer {
+  padding: 1rem 1.5rem 1.35rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.cart-modal-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  color: #0f172a;
+  font-size: 1.05rem;
+}
+
+.cart-modal-total strong {
+  color: #2563eb;
+  font-size: 1.2rem;
+}
+
+.cart-complete-btn {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  color: #ffffff;
+  background: #10b981;
+  border: 0;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.cart-complete-btn:hover:not(:disabled) {
+  background: #059669;
+  transform: translateY(-1px);
+}
+
+.cart-complete-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .cart-modal-overlay {
+    padding: 0.65rem;
+  }
+
+  .cart-modal {
+    max-height: 90vh;
+    border-radius: 16px;
+  }
+
+  .cart-modal-header {
+    padding: 1rem;
+  }
+
+  .cart-modal-header h2 {
+    font-size: 1.15rem;
+  }
+
+  .cart-modal-body {
+    padding: 0.85rem 1rem;
+  }
+
+  .cart-modal-footer {
+    padding: 0.85rem 1rem 1rem;
+  }
 }
