@@ -151,7 +151,7 @@ const translations = {
     "courses.added": "✓ تمت الإضافة",
     "courses.hours": "ساعة",
     "currency": "درهم",
-    "footer.copyright": "حقوق النشرمحفوضة © 2026 موقع العروي",
+    "footer.copyright": "حقوق النشرمحفوضة 2026 موقع العروي",
     "footer.privacy": "سياسة الخصوصية",
     "footer.contact": "اتصل بنا",
     "auth.welcome": "مرحباً بعودتكم",
